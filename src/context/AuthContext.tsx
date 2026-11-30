@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import axios from 'axios';
+const HOST_URL = process.env.HOST_URL || 'http://localhost:5000';
 
 interface User {
     _id?: string;
@@ -28,7 +29,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
             if (token) {
                 axios.defaults.headers.common['x-auth-token'] = token;
                 try {
-                    const res = await axios.get('http://localhost:5000/api/auth/user');
+                    const res = await axios.get(`${HOST_URL}/api/auth/user`);
                     setUser(res.data);
                 } catch (err) {
                     localStorage.removeItem('token');

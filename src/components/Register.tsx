@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
+const HOST_URL = process.env.HOST_URL || 'http://localhost:5000';
 
 const Register: React.FC = () => {
     const [username, setUsername] = useState('');
@@ -14,7 +15,7 @@ const Register: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/register', { username, email, password });
+            const res = await axios.post(`${HOST_URL}/api/auth/register`, { username, email, password });
             login(res.data.token, res.data.user);
             // To be safe, login usually returns the user or we use the token to fetch it.
             // My backend login does return token, my register calls login logic? No, register returns token.

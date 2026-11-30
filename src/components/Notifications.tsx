@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+const HOST_URL = process.env.HOST_URL || 'http://localhost:5000';
 
 type Task = {
     _id: string;
@@ -33,7 +34,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
     const [notifyBefore, setNotifyBefore] = useState<number>(30);
     const [isLoading, setIsLoading] = useState(false);
 
-    const API_URL = 'http://localhost:5000/api';
+    const API_URL = `${HOST_URL}/api`;
 
     // Request notification permission
     const requestPermission = async () => {

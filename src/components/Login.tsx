@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
+const HOST_URL = process.env.HOST_URL || 'http://localhost:5000';
 
 const Login: React.FC = () => {
     const [email, setEmail] = useState('');
@@ -13,7 +14,7 @@ const Login: React.FC = () => {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const res = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+            const res = await axios.post(`${HOST_URL}/api/auth/login`, { email, password });
             login(res.data.token, res.data.user);
             navigate('/');
         } catch (err: any) {

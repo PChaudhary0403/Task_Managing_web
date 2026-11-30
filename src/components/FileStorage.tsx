@@ -45,7 +45,7 @@ const FileStorage: React.FC = () => {
     const fileInputRef = useRef<HTMLInputElement>(null);
     const thumbnailInputRef = useRef<HTMLInputElement>(null);
 
-    const API_URL = 'http://localhost:5000/api';
+    const API_URL = '${API_URL}/api';
 
     useEffect(() => {
         fetchFiles();
@@ -455,7 +455,7 @@ const FileStorage: React.FC = () => {
                                 <div className="aspect-video bg-gray-200 relative overflow-hidden">
                                     {isVideoFile(file) && file.thumbnail ? (
                                         <img
-                                            src={`http://localhost:5000${file.thumbnail}`}
+                                            src={`${API_URL}${file.thumbnail}`}
                                             alt={file.name}
                                             className="w-full h-full object-cover"
                                         />
