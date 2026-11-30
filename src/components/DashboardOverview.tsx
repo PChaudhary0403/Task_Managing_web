@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import FileStorage from './FileStorage';
 import Notifications from './Notifications';
+const HOST_URL = process.env.REACT_APP_HOST_URL ;
 
 // Types
 type Todo = {
@@ -30,7 +31,7 @@ const DashboardOverview: React.FC = () => {
     useEffect(() => {
         const fetchTodos = async () => {
             try {
-                const res = await axios.get('http://localhost:5000/api/tasks');
+                const res = await axios.get(`${HOST_URL}/api/tasks`);
                 setTodos(res.data);
             } catch (err) {
                 console.error("Error fetching tasks", err);
@@ -48,7 +49,7 @@ const DashboardOverview: React.FC = () => {
                 fullSchedule = `${schedule}T${scheduleTime}`;
             }
 
-            const res = await axios.post('http://localhost:5000/api/tasks', {
+            const res = await axios.post('HOST_URL/api/tasks', {
                 text,
                 category: 'General',
                 schedule: fullSchedule || undefined
@@ -61,7 +62,7 @@ const DashboardOverview: React.FC = () => {
             // Auto-create notification for the new task if it has a schedule
             if (fullSchedule) {
                 try {
-                    await axios.post('http://localhost:5000/api/notifications', {
+                    await axios.post(`${HOST_URL}/api/notifications`, {
                         taskId: res.data._id,
                         notifyBefore: 30,
                         type: 'reminder'
@@ -77,7 +78,7 @@ const DashboardOverview: React.FC = () => {
 
     const toggleTodo = async (id: string, currentCompleted: boolean) => {
         try {
-            const res = await axios.put(`http://localhost:5000/api/tasks/${id}`, {
+            const res = await axios.put(`${HOST_URL}/api/tasks/${id}`, {
                 completed: !currentCompleted
             });
             setTodos(todos.map(todo => todo._id === id ? res.data : todo));
@@ -88,7 +89,7 @@ const DashboardOverview: React.FC = () => {
 
     const deleteTodo = async (id: string) => {
         try {
-            await axios.delete(`http://localhost:5000/api/tasks/${id}`);
+            await axios.delete(`${HOST_URL}/api/tasks/${id}`);
             setTodos(todos.filter(todo => todo._id !== id));
         } catch (err) {
             console.error("Error deleting task", err);

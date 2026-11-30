@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef ,useCallback } from 'react';
 import axios from 'axios';
 
 // Types
@@ -44,15 +44,10 @@ const FileStorage: React.FC = () => {
     const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const thumbnailInputRef = useRef<HTMLInputElement>(null);
+    const REACT_APP_HOST_URL = process.env.REACT_APP_HOST_URL || 'http://localhost:5000';
+    const API_URL = `${REACT_APP_HOST_URL}/api`;
 
-    const API_URL = 'http://localhost:5000/api';
-
-    useEffect(() => {
-        fetchFiles();
-        fetchStats();
-    }, [activeCategory, searchQuery]);
-
-    const fetchFiles = async () => {
+    const fetchFiles = useCallback(async () => {
         try {
             let url = `${API_URL}/files`;
             const params = new URLSearchParams();
@@ -73,16 +68,21 @@ const FileStorage: React.FC = () => {
         } catch (err) {
             console.error('Error fetching files:', err);
         }
-    };
+    },[API_URL, activeCategory, searchQuery]);
 
-    const fetchStats = async () => {
+    const fetchStats = useCallback( async () => {
         try {
             const res = await axios.get(`${API_URL}/files/stats`);
             setStats(res.data);
         } catch (err) {
             console.error('Error fetching stats:', err);
         }
-    };
+    },[API_URL]);
+
+    useEffect(() => {
+        fetchFiles();
+        fetchStats();
+    }, [activeCategory, searchQuery,fetchFiles, fetchStats]);
 
     const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
@@ -455,7 +455,7 @@ const FileStorage: React.FC = () => {
                                 <div className="aspect-video bg-gray-200 relative overflow-hidden">
                                     {isVideoFile(file) && file.thumbnail ? (
                                         <img
-                                            src={`http://localhost:5000${file.thumbnail}`}
+                                            src={`${API_URL}${file.thumbnail}`}
                                             alt={file.name}
                                             className="w-full h-full object-cover"
                                         />

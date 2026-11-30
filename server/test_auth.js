@@ -1,6 +1,6 @@
 const axios = require('axios');
-
-const API_URL = 'http://localhost:5000/api/auth';
+const HOST_URL = process.env.REACT_APP_HOST_URL ;
+const API_URL = `${HOST_URL}/api/auth`;
 
 async function testAuth() {
     try {
@@ -40,7 +40,7 @@ async function testAuth() {
 
         // 4. Test Task Creation
         console.log('\n4. Testing Task Creation...');
-        const taskRes = await axios.post('http://localhost:5000/api/tasks', {
+        const taskRes = await axios.post(`${HOST_URL}/api/tasks`, {
             text: 'Test Task',
             category: 'General'
         }, { headers: { 'x-auth-token': token } });

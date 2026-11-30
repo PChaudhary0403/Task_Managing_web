@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
+const HOST_URL = process.env.REACT_APP_HOST_URL ;
 
 type Task = {
     _id: string;
@@ -33,7 +34,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
     const [notifyBefore, setNotifyBefore] = useState<number>(30);
     const [isLoading, setIsLoading] = useState(false);
 
-    const API_URL = 'http://localhost:5000/api';
+    const API_URL = `${HOST_URL}/api`;
 
     // Request notification permission
     const requestPermission = async () => {
@@ -75,17 +76,17 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         } catch (err) {
             console.error('Error fetching notifications:', err);
         }
-    }, [onNotificationCount]);
+    }, [onNotificationCount,API_URL]);
 
     // Fetch upcoming tasks
-    const fetchUpcomingTasks = async () => {
+    const fetchUpcomingTasks = useCallback( async () => {
         try {
             const res = await axios.get(`${API_URL}/notifications/upcoming`);
             setUpcomingTasks(res.data);
         } catch (err) {
             console.error('Error fetching upcoming tasks:', err);
         }
-    };
+    },[API_URL]);
 
     // Check for pending notifications
     const checkPendingNotifications = useCallback(async () => {
@@ -108,7 +109,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         } catch (err) {
             console.error('Error checking pending notifications:', err);
         }
-    }, [fetchNotifications, showBrowserNotification]);
+    }, [fetchNotifications, showBrowserNotification,API_URL]);
 
     // Auto-create notifications for scheduled tasks
     const autoCreateNotifications = async () => {
@@ -169,7 +170,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         }
         fetchNotifications();
         fetchUpcomingTasks();
-    }, [fetchNotifications]);
+    }, [fetchNotifications, fetchUpcomingTasks]);
 
     // Poll for pending notifications every minute
     useEffect(() => {
@@ -179,7 +180,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         }, 60000); // Check every minute
 
         return () => clearInterval(interval);
-    }, [checkPendingNotifications]);
+    }, [checkPendingNotifications, fetchUpcomingTasks]);
 
     // Check on initial load
     useEffect(() => {
