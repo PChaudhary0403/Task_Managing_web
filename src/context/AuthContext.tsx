@@ -1,6 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, ReactNode } from 'react';
 import axios from 'axios';
-const HOST_URL = process.env.HOST_URL || 'http://localhost:5000';
+const HOST_URL = process.env.REACT_APP_HOST_URL ;
 
 interface User {
     _id?: string;

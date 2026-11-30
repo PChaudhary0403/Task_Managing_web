@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
-const HOST_URL = process.env.HOST_URL || 'http://localhost:5000';
+const HOST_URL = process.env.REACT_APP_HOST_URL ;
 
 const Register: React.FC = () => {
     const [username, setUsername] = useState('');

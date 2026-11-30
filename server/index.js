@@ -19,7 +19,7 @@ app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 // DB Config and Connection
 const connectDB = async () => {
     try {
-        let dbUri = process.env.MONGO_URI;
+        let dbUri = process.env.MONGODB_URI;
 
         // If no external MONGO_URI is provided, start in-memory MongoDB
         // Note: Data will be lost when server stops!
@@ -31,8 +31,6 @@ const connectDB = async () => {
         }
 
         await mongoose.connect(dbUri, {
-            useNewUrlParser: true,
-            useUnifiedTopology: true,
         });
         console.log('MongoDB Connected...');
     } catch (err) {

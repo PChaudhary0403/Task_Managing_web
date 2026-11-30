@@ -1,5 +1,5 @@
 const axios = require('axios');
-const HOST_URL = process.env.HOST_URL || 'http://localhost:5000';
+const HOST_URL = process.env.REACT_APP_HOST_URL ;
 const API_URL = `${HOST_URL}/api/auth`;
 
 async function testAuth() {
