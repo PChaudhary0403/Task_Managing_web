@@ -45,25 +45,25 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
     };
 
     // Show browser notification
-    const showBrowserNotification = useCallback((title: string, body: string, tag?: string) => {
-        if (permissionStatus === 'granted') {
-            const notification = new Notification(title, {
-                body,
-                icon: '/favicon.ico',
-                tag,
-                requireInteraction: true,
-                vibrate: [200, 100, 200]
-            });
+    // const showBrowserNotification = useCallback((title: string, body: string, tag?: string) => {
+    //     if (permissionStatus === 'granted') {
+    //         const notification = new Notification(title, {
+    //             body,
+    //             icon: '/favicon.ico',
+    //             tag,
+    //             requireInteraction: true,
+    //             vibrate: [200, 100, 200]
+    //         });
 
-            notification.onclick = () => {
-                window.focus();
-                notification.close();
-            };
+    //         notification.onclick = () => {
+    //             window.focus();
+    //             notification.close();
+    //         };
 
-            // Auto close after 10 seconds
-            setTimeout(() => notification.close(), 10000);
-        }
-    }, [permissionStatus]);
+    //         // Auto close after 10 seconds
+    //         setTimeout(() => notification.close(), 10000);
+    //     }
+    // }, [permissionStatus]);
 
     // Fetch notifications
     const fetchNotifications = useCallback(async () => {
@@ -89,27 +89,27 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
     },[API_URL]);
 
     // Check for pending notifications
-    const checkPendingNotifications = useCallback(async () => {
-        try {
-            const res = await axios.get(`${API_URL}/notifications/pending`);
-            const pendingNotifications: Notification[] = res.data;
+    // const checkPendingNotifications = useCallback(async () => {
+    //     try {
+    //         const res = await axios.get(`${API_URL}/notifications/pending`);
+    //         const pendingNotifications: Notification[] = res.data;
 
-            for (const notification of pendingNotifications) {
-                // Show browser notification
-                showBrowserNotification(notification.title, notification.message, notification._id);
+    //         for (const notification of pendingNotifications) {
+    //             // Show browser notification
+    //             showBrowserNotification(notification.title, notification.message, notification._id);
 
-                // Mark as sent
-                await axios.put(`${API_URL}/notifications/${notification._id}/sent`);
-            }
+    //             // Mark as sent
+    //             await axios.put(`${API_URL}/notifications/${notification._id}/sent`);
+    //         }
 
-            // Refresh notifications
-            if (pendingNotifications.length > 0) {
-                fetchNotifications();
-            }
-        } catch (err) {
-            console.error('Error checking pending notifications:', err);
-        }
-    }, [fetchNotifications, showBrowserNotification,API_URL]);
+    //         // Refresh notifications
+    //         if (pendingNotifications.length > 0) {
+    //             fetchNotifications();
+    //         }
+    //     } catch (err) {
+    //         console.error('Error checking pending notifications:', err);
+    //     }
+    // }, [fetchNotifications, showBrowserNotification,API_URL]);
 
     // Auto-create notifications for scheduled tasks
     const autoCreateNotifications = async () => {
@@ -173,19 +173,19 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
     }, [fetchNotifications, fetchUpcomingTasks]);
 
     // Poll for pending notifications every minute
-    useEffect(() => {
-        const interval = setInterval(() => {
-            checkPendingNotifications();
-            fetchUpcomingTasks();
-        }, 60000); // Check every minute
+    // useEffect(() => {
+    //     const interval = setInterval(() => {
+    //         checkPendingNotifications();
+    //         fetchUpcomingTasks();
+    //     }, 60000); // Check every minute
 
-        return () => clearInterval(interval);
-    }, [checkPendingNotifications, fetchUpcomingTasks]);
+    //     return () => clearInterval(interval);
+    // }, [checkPendingNotifications, fetchUpcomingTasks]);
 
     // Check on initial load
-    useEffect(() => {
-        checkPendingNotifications();
-    }, [checkPendingNotifications]);
+    // useEffect(() => {
+    //     checkPendingNotifications();
+    // }, [checkPendingNotifications]);
 
     const formatDateTime = (dateString: string): string => {
         const date = new Date(dateString);
