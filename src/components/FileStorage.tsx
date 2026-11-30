@@ -44,8 +44,8 @@ const FileStorage: React.FC = () => {
     const [thumbnailFile, setThumbnailFile] = useState<File | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const thumbnailInputRef = useRef<HTMLInputElement>(null);
-
-    const API_URL = '${API_URL}/api';
+    const REACT_APP_HOST_URL = process.env.REACT_APP_HOST_URL || 'http://localhost:5000';
+    const API_URL = `${REACT_APP_HOST_URL}/api`;
 
     useEffect(() => {
         fetchFiles();
