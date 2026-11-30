@@ -76,17 +76,17 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         } catch (err) {
             console.error('Error fetching notifications:', err);
         }
-    }, [onNotificationCount]);
+    }, [onNotificationCount,API_URL]);
 
     // Fetch upcoming tasks
-    const fetchUpcomingTasks = async () => {
+    const fetchUpcomingTasks = useCallback( async () => {
         try {
             const res = await axios.get(`${API_URL}/notifications/upcoming`);
             setUpcomingTasks(res.data);
         } catch (err) {
             console.error('Error fetching upcoming tasks:', err);
         }
-    };
+    },[API_URL]);
 
     // Check for pending notifications
     const checkPendingNotifications = useCallback(async () => {
@@ -170,7 +170,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         }
         fetchNotifications();
         fetchUpcomingTasks();
-    }, [fetchNotifications]);
+    }, [fetchNotifications, fetchUpcomingTasks]);
 
     // Poll for pending notifications every minute
     useEffect(() => {
@@ -180,7 +180,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         }, 60000); // Check every minute
 
         return () => clearInterval(interval);
-    }, [checkPendingNotifications]);
+    }, [checkPendingNotifications, fetchUpcomingTasks]);
 
     // Check on initial load
     useEffect(() => {

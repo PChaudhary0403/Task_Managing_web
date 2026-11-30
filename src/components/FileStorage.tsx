@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef ,useCallback } from 'react';
 import axios from 'axios';
 
 // Types
@@ -52,7 +52,7 @@ const FileStorage: React.FC = () => {
         fetchStats();
     }, [activeCategory, searchQuery]);
 
-    const fetchFiles = async () => {
+    const fetchFiles = useCallback(async () => {
         try {
             let url = `${API_URL}/files`;
             const params = new URLSearchParams();
@@ -73,16 +73,16 @@ const FileStorage: React.FC = () => {
         } catch (err) {
             console.error('Error fetching files:', err);
         }
-    };
+    },[]);
 
-    const fetchStats = async () => {
+    const fetchStats = useCallback( async () => {
         try {
             const res = await axios.get(`${API_URL}/files/stats`);
             setStats(res.data);
         } catch (err) {
             console.error('Error fetching stats:', err);
         }
-    };
+    },[]);
 
     const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
