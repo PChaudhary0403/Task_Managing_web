@@ -109,7 +109,7 @@ const Notifications: React.FC<NotificationsProps> = ({ isOpen, onClose, onNotifi
         } catch (err) {
             console.error('Error checking pending notifications:', err);
         }
-    }, [fetchNotifications, showBrowserNotification]);
+    }, [fetchNotifications, showBrowserNotification,API_URL]);
 
     // Auto-create notifications for scheduled tasks
     const autoCreateNotifications = async () => {

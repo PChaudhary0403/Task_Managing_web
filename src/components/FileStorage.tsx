@@ -47,11 +47,6 @@ const FileStorage: React.FC = () => {
     const REACT_APP_HOST_URL = process.env.REACT_APP_HOST_URL || 'http://localhost:5000';
     const API_URL = `${REACT_APP_HOST_URL}/api`;
 
-    useEffect(() => {
-        fetchFiles();
-        fetchStats();
-    }, [activeCategory, searchQuery]);
-
     const fetchFiles = useCallback(async () => {
         try {
             let url = `${API_URL}/files`;
@@ -73,7 +68,7 @@ const FileStorage: React.FC = () => {
         } catch (err) {
             console.error('Error fetching files:', err);
         }
-    },[]);
+    },[API_URL, activeCategory, searchQuery]);
 
     const fetchStats = useCallback( async () => {
         try {
@@ -82,7 +77,12 @@ const FileStorage: React.FC = () => {
         } catch (err) {
             console.error('Error fetching stats:', err);
         }
-    },[]);
+    },[API_URL]);
+
+    useEffect(() => {
+        fetchFiles();
+        fetchStats();
+    }, [activeCategory, searchQuery,fetchFiles, fetchStats]);
 
     const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
